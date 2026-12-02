@@ -71,7 +71,7 @@ def programs():
 
 def enquiry(context=''):
     # 查詢區直接連去 VTM 官網 Contact Us 表格；唔再喺本頁整電郵草稿（context 保留參數，兼容舊呼叫）
-    return '''<section class="enquiry-section" id="enquiry"><div class="wrap enquiry-layout enquiry-cta"><div class="enquiry-copy"><p class="eyebrow">LET’S TALK</p><h2>想安排類似活動？</h2><p>告訴我們活動對象、預計人數與日期；如有場地資料，也可以一併提供。我們會與你商討合適的內容及安排。</p><div class="contact-links"><a href="mailto:info@vtmdigital.com">info@vtmdigital.com</a><a href="tel:+85235903127">+852 3590 3127</a></div></div><div class="enquiry-action"><a class="button dark" href="https://vtmdigital.com/hk/contact-us/" target="_blank" rel="noopener">填寫查詢表格 <span aria-hidden="true">↗</span></a></div></div></section>'''
+    return '''<section class="enquiry-section" id="enquiry"><div class="wrap enquiry-layout enquiry-cta"><div class="enquiry-copy"><p class="eyebrow">LET’S TALK</p><h2>想安排類似活動？</h2><p>告訴我們活動對象、預計人數與日期；如有場地資料，也可以一併提供。我們會與你商討合適的內容及安排。</p><div class="contact-links"><a href="mailto:info@vtmdigital.com">info@vtmdigital.com</a><a href="tel:+85235903127">+852 3590 3127</a></div></div><div class="enquiry-action"><a class="button dark" href="https://vtmdigital.com/hk/contact-us/" target="_blank" rel="noopener">Contact Us <span aria-hidden="true">↗</span></a></div></div></section>'''
 
 def shell(title,body,filename):
     css=(ROOT/'case-page.css').read_text()+'\n'+(ROOT/'references.css').read_text()+'\n'+(ROOT/'case-page-overrides.css').read_text()+'\n'+(ROOT/'demo-plans.css').read_text()
