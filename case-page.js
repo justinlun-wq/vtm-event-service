@@ -69,18 +69,24 @@
  if(openPlan){openPlan.addEventListener('click',()=>plan.showModal());document.getElementById('plan-close').addEventListener('click',()=>plan.close());plan.addEventListener('click',e=>{if(e.target===plan)plan.close();});plan.addEventListener('close',()=>openPlan.focus());}
  const form=document.getElementById('enquiry-form');
  if(form){
-  all('[data-enquiry]').forEach(a=>a.addEventListener('click',()=>{const text='活動方向：'+a.dataset.enquiry,notes=form.elements.notes;if(!notes.value.includes(text))notes.value+=(notes.value?'\n':'')+text;}));
-  form.addEventListener('submit',event=>{
-   event.preventDefault();if(!form.reportValidity())return;
-   const values=new FormData(form),name=String(values.get('name')).trim(),email=String(values.get('email')).trim();
-   if(!name){form.elements.name.setCustomValidity('請輸入姓名。');form.elements.name.reportValidity();return;}
-   const lines=['XR 活動查詢',`姓名：${name}`,`電郵：${email}`];
-   const company=String(values.get('company')||'').trim(),notes=String(values.get('notes')||'').trim();
-   if(company)lines.push(`公司／機構：${company}`);if(notes)lines.push('查詢內容：\n'+notes);
-   const url='mailto:info@vtmdigital.com?subject='+encodeURIComponent('XR 活動與培訓查詢')+'&body='+encodeURIComponent(lines.join('\n'));
-   document.getElementById('enquiry-status').textContent='電郵草稿已準備。請在電郵程式確認並寄出；如未有開啟，可直接電郵或致電我們。';
-   window.location.href=url;
+  // 查詢表格：直接提交去官網 Elementor 表格（跨網站，瀏覽器讀唔到回覆，所以必填欄喺呢度先驗證）
+  const status=document.getElementById('enquiry-status'),button=form.querySelector('button[type=submit]');
+  const lead=form.querySelector('.lead-name');
+  form.querySelectorAll('input[name="form_fields[worked_before]"]').forEach(r=>r.addEventListener('change',()=>{lead.hidden=!(r.checked&&r.value==='是');if(lead.hidden)lead.value='';}));
+  form.addEventListener('submit',async event=>{
+   event.preventDefault();
+   form.querySelectorAll('input').forEach(i=>i.setCustomValidity(''));
+   const name=form.elements['form_fields[name]'];
+   if(name.value.trim()==='')name.setCustomValidity('請輸入姓名。');
+   if(!form.reportValidity())return;
+   const data=new FormData(form);data.append('action','elementor_pro_forms_send_form');
+   button.disabled=true;status.className='form-status';status.textContent='提交中…';
+   try{
+    await fetch('https://vtmdigital.com/wp-admin/admin-ajax.php',{method:'POST',mode:'no-cors',body:data});
+    form.reset();lead.hidden=true;status.classList.add('ok');status.textContent='已收到你的查詢，我們會盡快聯絡你。';
+   }catch(err){
+    status.classList.add('bad');status.textContent='暫時未能提交，請直接電郵 info@vtmdigital.com 或致電 +852 3590 3127。';
+   }finally{button.disabled=false;}
   });
-  form.elements.name.addEventListener('input',()=>form.elements.name.setCustomValidity(''));
  }
 })();

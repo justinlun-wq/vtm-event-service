@@ -69,9 +69,27 @@ def programs():
         cards+=f'<article class="goal-card"><header><h3>{name}</h3><p class="goal-audience"><span>適合</span>{audience}</p></header><p class="goal-focus">{description}</p><div class="goal-bar" role="img" aria-label="{label}">{bar}</div><ol class="goal-steps">{items}</ol><p class="goal-takeaway"><span>活動後帶走</span>{takeaway}</p></article>'
     return '<section class="section wrap" id="programs"><div class="section-heading"><div><p class="eyebrow">按你的目標，選擇活動方向</p><h2>按活動目標選擇方向</h2><p>以 30 人、約 2.5 小時、場地約 90 m² 作規劃示例，時間已包括換組，可按對象、人數及場地調整。</p></div></div><div class="goal-compare">'+cards+'</div></section>'
 
+# 官網 Contact Us（WordPress page 13498，Elementor 表格 70cfda6）嘅欄位；value 要同官網一字不差，包括空格
+ENQUIRY_GROUPS=[
+    ('field_aacacd3','checkbox','你正在尋找哪項服務？',['報價','產品示範','合作與夥伴關係','其他 ']),
+    ('field_5b44280','radio','哪項方案最符合你的需求？',['PMTP','CTP','XRA','客製化方案']),
+    ('field_44e683d','radio','項目開始日期',[' 1 個月內',' 1-2  個月 ','2 個月以上']),
+    ('field_7525fad','radio','項目預算（港幣）',['50K 以内','51-100K','100-500K','501K 以上 ']),
+    ('field_497df90','checkbox','你希望我們如何聯絡你？',['WhatsApp','電話','電郵']),
+    ('field_be9566c','radio','你是如何認識 VTM Digital 的？',['Instagram','Google 地圖','Linkedin','廣告','網站搜尋','AI搜尋','推薦']),
+    ('worked_before','radio','你曾與 VTM Digital 合作過嗎？',['是','否']),
+]
+
+
 def enquiry(context=''):
-    # 查詢區直接連去 VTM 官網 Contact Us 表格；唔再喺本頁整電郵草稿（context 保留參數，兼容舊呼叫）
-    return '''<section class="enquiry-section" id="enquiry"><div class="wrap enquiry-layout enquiry-cta"><div class="enquiry-copy"><p class="eyebrow">LET’S TALK</p><h2>想安排類似活動？</h2><p>告訴我們活動對象、預計人數與日期；如有場地資料，也可以一併提供。我們會與你商討合適的內容及安排。</p><div class="contact-links"><a href="mailto:info@vtmdigital.com">info@vtmdigital.com</a><a href="tel:+85235903127">+852 3590 3127</a></div></div><div class="enquiry-action"><a class="button dark" href="https://vtmdigital.com/hk/contact-us/" target="_blank" rel="noopener">Contact Us <span aria-hidden="true">↗</span></a></div></div></section>'''
+    # 查詢區直接係官網 Contact Us 表格：同一套欄位，提交去官網 Elementor（context 保留參數，兼容舊呼叫）
+    def group(name,kind,legend,values):
+        field=f'form_fields[{name}][]' if kind=='checkbox' else f'form_fields[{name}]'
+        opts=''.join(f'<label class="pick"><input type="{kind}" name="{e(field)}" value="{e(v)}"><span>{e(v.strip())}</span></label>' for v in values)
+        extra='<input class="lead-name" name="form_fields[cond_leadname]" maxlength="200" placeholder="如果是，請問您的專案負責人是誰？" aria-label="專案負責人" hidden>' if name=='worked_before' else ''
+        return f'<fieldset class="pick-group"><legend>{e(legend)}</legend><div class="picks">{opts}</div>{extra}</fieldset>'
+    groups=''.join(group(*g) for g in ENQUIRY_GROUPS)
+    return f'''<section class="enquiry-section" id="enquiry"><div class="wrap enquiry-layout"><div class="enquiry-copy"><p class="eyebrow">CONTACT US</p><h2>想安排類似活動？</h2><p>告訴我們活動對象、預計人數與日期；如有場地資料，也可以一併提供。我們會與你商討合適的內容及安排。</p><div class="contact-links"><a href="mailto:info@vtmdigital.com">info@vtmdigital.com</a><a href="tel:+85235903127">+852 3590 3127</a></div></div><form id="enquiry-form" class="enquiry-form" novalidate><input type="hidden" name="post_id" value="13498"><input type="hidden" name="form_id" value="70cfda6"><input type="hidden" name="queried_id" value="13498"><input type="hidden" name="referer_title" value="聯絡我們 | VTM Digital Hong Kong"><div class="form-row four"><label>姓名 <span>必填</span><input name="form_fields[name]" autocomplete="name" required maxlength="100"></label><label>電郵 <span>必填</span><input name="form_fields[email]" type="email" autocomplete="email" required maxlength="254"></label><label>電話號碼 <span>必填</span><input name="form_fields[field_7282b40]" type="tel" autocomplete="tel" required maxlength="40" pattern="[0-9+()\\-\\s]{{6,}}"></label><label>公司名稱 <span>選填</span><input name="form_fields[field_bb5afa7]" autocomplete="organization" maxlength="200"></label></div><div class="pick-grid">{groups}</div><div class="form-actions"><button class="button dark" type="submit">提交</button><p class="form-status" id="enquiry-status" role="status" aria-live="polite"></p></div></form></div></section>'''
 
 def shell(title,body,filename):
     css=(ROOT/'case-page.css').read_text()+'\n'+(ROOT/'references.css').read_text()+'\n'+(ROOT/'case-page-overrides.css').read_text()+'\n'+(ROOT/'demo-plans.css').read_text()

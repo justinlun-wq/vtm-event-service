@@ -16,7 +16,7 @@ Read README.md and skills/edit-event-page/SKILL.md. This is a portable static we
 
 - Use actual dates/participation/content where numeric case measurements are absent. Justin confirmed on 2026-11-23 that the HAESL photos and supplied aviation safety plan belong in one case. Retain the legacy aviation-safety detail and old case-haesl.html redirect for previously shared URLs; do not feature that client case as a demo-program category. Keep planning examples separate.
 - HKIC (Sheung Shui), 2026-10-29, uses six owner-authorized web selections. Show HKIC in the real-event Album Gallery only; its old detail remains for shared URLs, and all 22 originals stay in private Library. The five program categories are the owner’s explicitly requested demo collection.
-- The enquiry section links to the VTM website Contact Us form (https://vtmdigital.com/hk/contact-us/); owner removed the on-page mailto draft form on 2026-12-02.
+- The enquiry section IS the VTM website Contact Us form (owner decision 2026-12-02): same fields and exact option values as Elementor form 70cfda6 on WordPress page 13498, submitted cross-site to https://vtmdigital.com/wp-admin/admin-ajax.php (action elementor_pro_forms_send_form). The browser cannot read that response (no CORS), so required fields are validated on the page. If the official form fields change, update ENQUIRY_GROUPS in case_page.py.
 
 ## Source map
 
