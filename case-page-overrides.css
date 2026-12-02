@@ -65,3 +65,12 @@
 .form-actions .form-note{margin:0}
 @media(max-width:1050px){.enquiry-layout{grid-template-columns:1fr;gap:20px}.form-row.three{grid-template-columns:1fr 1fr}.form-row.three label:last-child{grid-column:1/-1}}
 @media(max-width:760px){.enquiry-section{padding-block:28px}.form-row.three{grid-template-columns:1fr}.form-actions .button{width:100%}}
+
+/* 區塊標題：精簡留白；中文引言唔用 75ch 上限（ch 按英文字計，會令中文提早斷行，例如「客｜戶」） */
+.section{padding-block:36px}
+.section-heading{margin-bottom:18px}
+.section-heading .eyebrow{margin-bottom:6px}
+.section-heading p:not(.eyebrow){max-width:none;margin-top:8px;font-size:15px}
+@media(max-width:760px){.section{padding-block:24px}}
+/* 相連 section 唔再疊加上下留白（底 36 + 頂 36），只保留一份 */
+.section+.section{padding-top:8px}
