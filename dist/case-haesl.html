@@ -240,6 +240,8 @@ if(caseDialog){let returnCaseFocus=null;document.addEventListener('click',e=>{
    if(name.value.trim()==='')name.setCustomValidity('請輸入姓名。');
    if(!form.reportValidity())return;
    const data=new FormData(form);data.append('action','elementor_pro_forms_send_form');
+   // 官網電話欄只收數字同 + - ( ) # * . 等符號，唔收空格：提交前刪走空格
+   data.set('form_fields[field_7282b40]',String(data.get('form_fields[field_7282b40]')).replace(/\s+/g,''));
    button.disabled=true;status.className='form-status';status.textContent='提交中…';
    try{
     await fetch('https://vtmdigital.com/wp-admin/admin-ajax.php',{method:'POST',mode:'no-cors',body:data});
