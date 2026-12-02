@@ -4,14 +4,6 @@
  const node=all('[data-demo-config]')[0];if(!node)return;
  const demo=JSON.parse(node.dataset.demoConfig),buttons=all('[data-demo-size]');
  let current=demo.layouts.find(l=>l.size===window.location.hash.slice(1))||demo.layouts[1];
- const input=document.getElementById('demo-capacity');
- function estimate(){
-  const n=Number(input.value),valid=input.value.trim()!==''&&Number.isInteger(n)&&n>=1&&n<=10000;
-  input.setAttribute('aria-invalid',String(!valid));const output=document.getElementById('demo-estimate');
-  if(!valid){output.textContent='請輸入 1 至 10,000 之間的整數人次。';return;}
-  const minutes=Math.ceil(n*current.cycle/current.stations),hours=Math.floor(minutes/60),rest=minutes%60;
-  output.textContent=`${current.stations} 個體驗站 · ${n} 人次：約 `+(hours?hours+' 小時':'')+(rest?(hours?' ':'')+rest+' 分鐘':'');
- }
  function render(){
   buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.demoSize===current.size)));
   const values={area:current.area+' m²',stations:current.stations+' 人',staff:current.staff+' 人',duration:current.minutes+' 分鐘'};
@@ -22,7 +14,7 @@
   const parts=[.1,.65,.15],times=parts.map(p=>Math.round(current.minutes*p/5)*5);times.push(current.minutes-times.reduce((a,b)=>a+b,0));let elapsed=0;
   all('[data-demo-step-time]').forEach((el,i)=>{el.textContent=elapsed+'–'+(elapsed+times[i])+' 分鐘';elapsed+=times[i];});
   const list=document.getElementById('demo-provide').querySelectorAll('li');demo.provide.forEach((text,i)=>{list[i].textContent=text.replace(/\{(stations|staff)\}/g,(_,key)=>current[key]);});
-  all('[data-enquiry]').forEach(a=>a.dataset.enquiry=demo.title+' · '+current.label+' · '+current.area+' m² 規劃示例');estimate();
+  all('[data-enquiry]').forEach(a=>a.dataset.enquiry=demo.title+' · '+current.label+' · '+current.area+' m² 規劃示例');
  }
- buttons.forEach(b=>b.addEventListener('click',()=>{current=demo.layouts.find(l=>l.size===b.dataset.demoSize);render();}));input.addEventListener('input',estimate);render();
+ buttons.forEach(b=>b.addEventListener('click',()=>{current=demo.layouts.find(l=>l.size===b.dataset.demoSize);render();}));render();
 })();
